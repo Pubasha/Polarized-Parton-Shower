@@ -1,0 +1,46 @@
+{
+  "events": 1000000,
+  "batch_size": 10000,
+  "seed": 2026120801,
+  "q": 91.2,
+  "q0": 1.0,
+  "zmin": 5e-05,
+  "xcut": 5e-05,
+  "pair_floor": 0.0,
+  "physical_mixture": 0.9,
+  "source_sha256": {
+    "WeightedFSR/variable_flavour/multiplicity/codes/run_variable_multiplicity.py": "7cc7bffb32c8f5bb40673f0493d3325e4e507df4e8cdb63be8c33e80d0e31da9",
+    "WeightedFSR/variable_flavour/mc/multiplicity.py": "5fe3ca231303f91f60b09b6072ebc99d0cd83a5ddf451e9bd03617557bf2ac8a",
+    "WeightedFSR/variable_flavour/mc/params.py": "0c9032037553076ef95fece6797f6d145efb9b10df2ea765e9f4abfdc43f0d7f",
+    "WeightedFSR/variable_flavour/mc/Gluonic_alphaS_MC.py": "59b698d4276c1673ebb036d3e7b1af21fe88a381c336c4494f3cefb688d70c9d",
+    "HelicityResolvedFSR/variable_flavour/codes/fixed_helicity_shower.py": "edf102cd61f1996089da8713eff5401c8dedb30bdb5642cbae2147626411acf3"
+  },
+  "segments": [
+    {
+      "high": 91.2,
+      "low": 4.92,
+      "nf": 5,
+      "alpha_high": 0.11870000000000001,
+      "alpha_low": 0.20567834078767447,
+      "shower_time": 0.1434037028737849
+    },
+    {
+      "high": 4.92,
+      "low": 1.51,
+      "nf": 4,
+      "alpha_high": 0.20567834078767447,
+      "alpha_low": 0.3034581807236235,
+      "shower_time": 0.09334327560072432
+    },
+    {
+      "high": 1.51,
+      "low": 1.0,
+      "nf": 3,
+      "alpha_high": 0.3034581807236235,
+      "alpha_low": 0.36967983722295256,
+      "shower_time": 0.04386522561666274
+    }
+  ],
+  "terminal_rule": "Freeze heavy flavours below threshold; stop all leaves at energy fraction <= zmin",
+  "weighted_proposal": "Continuous positive polarized-kernel proposal; full branching and survival likelihood"
+}

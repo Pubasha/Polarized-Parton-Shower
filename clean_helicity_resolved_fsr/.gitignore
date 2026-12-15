@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.nbc
+*.nbi
+.DS_Store
+.mpl/
+fsr_matplotlib/
