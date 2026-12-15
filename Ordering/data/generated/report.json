@@ -1,0 +1,12 @@
+{
+  "blocks": 20992,
+  "events": 2686976,
+  "variants": [
+    "angular",
+    "kt",
+    "matter"
+  ],
+  "uncertainty": "paired delete-one-complete-block jackknife",
+  "Born_curve": "mean dense LO estimator stored in every production block",
+  "configuration_hash": "ab34cfa62a81c0daaeed8c6d615bd19418a8b21e3e0633da7f1548771bb27811"
+}

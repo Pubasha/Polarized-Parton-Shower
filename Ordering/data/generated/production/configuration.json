@@ -1,0 +1,108 @@
+{
+  "events_per_block": 128,
+  "candidates": 2560,
+  "isr_nz": 96,
+  "threshold_gap_fraction": 1e-09,
+  "threshold_tolerance": 1e-07,
+  "sqrt_s": 200.0,
+  "hard_ptmin": 3.0,
+  "eta_max": 1.0,
+  "jet_R": 0.6,
+  "ktmin": 0.0,
+  "zmin": 0.03,
+  "diagnostic_columns": [
+    "qT",
+    "acoplanarity",
+    "rT_map",
+    "full_spatial_residual",
+    "isr_branches",
+    "fsr_branches",
+    "veto_count",
+    "proposal_count",
+    "unpolarized_weight",
+    "polarized_weight",
+    "spin_score",
+    "accepted_jets",
+    "pt_overflow_count"
+  ],
+  "threshold_diagnostic_columns": [
+    "tail_proposal_count",
+    "maximum_gain_l1_relative_bound",
+    "minimum_log_gap"
+  ],
+  "schema": 2,
+  "blocks": 20992,
+  "seed": 927112700,
+  "variants": [
+    "angular",
+    "kt",
+    "matter"
+  ],
+  "pt_edges": [
+    8.0,
+    12.0,
+    16.0,
+    22.0,
+    30.0,
+    45.0
+  ],
+  "qt_edges": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    3.0,
+    5.0,
+    8.0,
+    12.0,
+    20.0,
+    40.0,
+    200.0
+  ],
+  "strata_edges": [
+    3.0,
+    8.0,
+    12.0,
+    20.0,
+    35.0,
+    100.0
+  ],
+  "strata_fractions": [
+    0.203125,
+    0.2265625,
+    0.3359375,
+    0.171875,
+    0.0625
+  ],
+  "strata_fractions_sha256": "2106190508593651ae94da911950d5201cd2f51dcd79fed7598c8737bb7569cf",
+  "pdf_cache_sha256": "4c6dc9f958fdc6f8a4efc6ce31266c9f55a3e190fa8df27e26ff6ca841d99db6",
+  "source_sha256": {
+    "analyze_results.py": "fd685b29a32fbe6d6f5ecd776435a8d04deefc1de099cda7092e5e1db52709ae",
+    "backward_rates.py": "5d912c7f009f4ccea242a62a3f2aeee7b70753fab1ef30b2d28d34869ed9b492",
+    "continuous_backward_rates.py": "5b85ed764788d89c1be35c05d76c5ea35b2a2ea699f48698729afa1759e745a4",
+    "event_weights.py": "ce317629c1b30187e2026fe495ba6067be942b6b8bd0dda2b15e90be55a806be",
+    "fsr.py": "27bbf3fe2e29192dae19a0f6d2fc9e595f44bc4376e8ab492a762387b34875cf",
+    "hard_amplitudes.py": "342b75635f3c43fa8a748ea502da03c84fd4250c5118f5e62fa6bf6c231a1404",
+    "hard_process.py": "b4fb8c781a36c600d1d92ebdec5a6cea859282049d2c1d69c91573b9f4349494",
+    "isr.py": "21a7cdcb9b59d24722d0aae0416020df8e5d849825d1160ee82637c4e3f29717",
+    "jet_clustering.py": "f35aec6d0b2f97909d7b7f7622fd960e2259ed8d15ecfc799745a58ebe04a430",
+    "kernels.py": "5159691114ac4b2c7e26ba91677a3061938e27f110f57b919e8e5dac2d0c40e9",
+    "ordering_fsr.py": "c71b5b1e322dee8430bf8abb1a84174480492cdd5d3b05ccf0b6f35889d09b11",
+    "ordering_isr.py": "4d717ef9660684928251d08e4f4901152393b8a0dd93d770676af2431ac8a721",
+    "pdf_evolution.py": "b4f90a1b6e48952f4a46688aca01f4493d9a72e80eabd66ba554d077a7fe8280",
+    "pdf_table_cache.py": "6e2e6382d59b8044bb54f41ee06886e6791aed45c262d3b9e0875d542a186fb8",
+    "run_ordering.py": "c1aa78b3a517aced1ea77b0673fd2bfb19aa7dcbb65794521df4445aeeca11bb",
+    "shower_kinematics.py": "fada5f107a6274e9bddf8ec232573b7fb2203e77ab3e36663c6c41a358f3bcf0",
+    "variable_pdf_evolution.py": "8ecc4b55ca1b0230be8ae66a6850229baa0fde0507977d00fcda05bc96343a78"
+  },
+  "seed_streams": "64-bit SeedSequence([seed,block,event,stream]): 0 hard, 1 beam choice, 2 beam1 ISR, 3 beam2 ISR, root index plus10 FSR",
+  "estimator_sha256": "ce317629c1b30187e2026fe495ba6067be942b6b8bd0dda2b15e90be55a806be",
+  "cache_adapter_sha256": "ce317629c1b30187e2026fe495ba6067be942b6b8bd0dda2b15e90be55a806be",
+  "old_precision_config_hash": null,
+  "parent_driver_sha256": null,
+  "physics_comparison": {
+    "standalone": true
+  },
+  "control_coefficient": 1.0,
+  "config_hash": "ab34cfa62a81c0daaeed8c6d615bd19418a8b21e3e0633da7f1548771bb27811"
+}
