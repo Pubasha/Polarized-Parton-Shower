@@ -1,0 +1,16 @@
+Retrieved 2026-10-22 from HEPData collection 10.17182/hepdata.156055.v1.
+Record: https://www.hepdata.net/record/ins2854313
+Raw JSON t1: https://www.hepdata.net/download/table/ins2854313/Figure%208%20top%20panel./json
+Raw JSON t2: https://www.hepdata.net/download/table/ins2854313/Figure%208%20mid%20panel./json
+Raw JSON t3: https://www.hepdata.net/download/table/ins2854313/Figure%208%20bottom%20panel./json
+The local JSON files preserve all response fields, with indentation changed only.
+t1 is East barrel-endcap, t2 is West barrel-endcap, t3 is endcap-endcap.
+These are the 2015 points, not the 2009+2015 combinations in t4 to t6.
+HEPData names these Figure 8, while arXiv v2 calls the corresponding results Figure 9.
+The x low/high values encode the mass systematic box extent, not physical mass-bin boundaries. Central plotted mass is (low+high)/2 and mass uncertainty is (high-low)/2.
+The qualifier value is incorrectly East-Barrel Endcap for all three raw tables. Use the description, DOI and panel to identify the topology, not that qualifier field.
+Only six measurement tables appear in the HEPData record. Correlations are supplied in Appendix A of arXiv:2411.18976v2, particularly Table 3.
+Primary paper: https://arxiv.org/html/2411.18976v2
+Particle to parton mass shift is described in Section VI.1. The exact physical bin boundaries are not supplied by the HEPData x low/high fields.
+Visual verification: rendered page 15 of the downloaded paper and compared Figure 9 with HEPData t1. The first 2015 green square is left of the 20 GeV tick at approximately 18.44 GeV, consistent with the HEPData midpoint 18.437 GeV. Subsequent mass coordinates are also visually consistent. No evidence was found that these HEPData coordinates are stale particle-level values.
+Parton definition correction: Section IV.4 of the downloaded PDF explicitly reconstructs anti-kT R=0.6 jets from hard-scattered partons including initial-state and final-state radiation, excluding underlying-event and beam-remnant partons. Particle jets use stable final-state particles with the same off-axis cone underlying-event subtraction as detector jets. An initial audit caveat suggesting radiation inclusion was unspecified is withdrawn.

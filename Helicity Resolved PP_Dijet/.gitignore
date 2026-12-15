@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+results/example/
+results/block_*.npz
+results/group_*.json
