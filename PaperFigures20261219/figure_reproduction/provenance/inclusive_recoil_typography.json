@@ -1,0 +1,21 @@
+{
+  "figure": "inclusive_recoil",
+  "width_inches": 5.952760481527605,
+  "height_inches": 3.28,
+  "latex": true,
+  "font": "Latin Modern",
+  "font_sizes_pt": [
+    8.0,
+    9.0,
+    10.0
+  ],
+  "tight_bounds_inches": [
+    0.10066288709818656,
+    0.12749255641009838,
+    5.881327355749273,
+    3.2308
+  ],
+  "clipping_check_passed": true,
+  "legends": "Inside axes only. Method descriptions may be placed in the caption.",
+  "pdf_sha256": "ef420e60c7e98fe656711db5b52795398cd0f91470ae59a2751dea35b61261af"
+}

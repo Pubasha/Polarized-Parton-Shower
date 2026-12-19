@@ -1,0 +1,21 @@
+{
+  "figure": "multiplicity_variable",
+  "width_inches": 5.952760481527605,
+  "height_inches": 2.7,
+  "latex": true,
+  "font": "Latin Modern",
+  "font_sizes_pt": [
+    8.0,
+    9.0,
+    10.0
+  ],
+  "tight_bounds_inches": [
+    0.031437906597005974,
+    0.20360457164214904,
+    5.937295595062067,
+    2.639321386446205
+  ],
+  "clipping_check_passed": true,
+  "legends": "Inside axes only. Method descriptions may be placed in the caption.",
+  "pdf_sha256": "0cb35b4cad28b5f6dd70bd4b0227738e36087661e59b66e3af052e9a56a1d0c0"
+}

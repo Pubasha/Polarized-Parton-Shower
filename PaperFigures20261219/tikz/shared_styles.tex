@@ -1,0 +1,157 @@
+% Shared editable TikZ definitions for polarized shower figures.
+% Load tikz and amsmath in the document preamble before this file.
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+\definecolor{PSisr}{HTML}{176B8D}
+\definecolor{PSfsr}{HTML}{4C7948}
+\definecolor{PShard}{HTML}{D65F13}
+\definecolor{PSproton}{HTML}{294E73}
+\tikzset{
+  PS base/.style={font=\fontsize{10}{12}\selectfont, line cap=round,
+    line join=round, >={Stealth[length=2.4mm,width=1.65mm]}},
+  PS flow/.style={line width=1.05pt,->,shorten >=1.6pt,shorten <=1.6pt},
+  PS isr/.style={PS flow,draw=PSisr},
+  PS fsr/.style={PS flow,draw=PSfsr},
+  PS hard flow/.style={PS flow,draw=PShard},
+  PS isr dot/.style={circle,fill=PSisr,draw=none,inner sep=0pt,
+    minimum size=4.5pt},
+  PS fsr dot/.style={circle,fill=PSfsr,draw=none,inner sep=0pt,
+    minimum size=4.5pt},
+  PS hard dot/.style={circle,fill=PShard,draw=none,inner sep=0pt,
+    minimum size=5.2pt},
+  PS proton/.style={circle,draw=PSproton,line width=1pt,fill=white,
+    minimum size=8.8mm,inner sep=0pt,text=PSproton},
+  PS hard vertex/.style={ellipse,draw=PShard,line width=1pt,fill=PShard!4,
+    minimum width=24mm,minimum height=13mm,inner sep=1mm,
+    align=center,text=PShard},
+  PS label/.style={inner sep=1pt},
+  PS heading/.style={inner sep=1pt,font=\fontsize{10}{12}\selectfont},
+  PS backward/.style={draw=PSisr,line width=.95pt,dashed,
+    dash pattern=on 2.6pt off 2.2pt,->}
+}
+
+% All four event stages use these coordinates without modification.
+% Coordinates are in centimetres, with forward parton flow left to right.
+\newcommand{\PSDefineEventCoordinates}{%
+  \coordinate (Ptop) at (-6.30,1.25);
+  \coordinate (Pbottom) at (-6.30,-1.25);
+  \coordinate (Atopthree) at (-5.10,1.80);
+  \coordinate (Atoptwo) at (-3.95,1.15);
+  \coordinate (Atopone) at (-2.85,.85);
+  \coordinate (Abottomthree) at (-5.10,-1.80);
+  \coordinate (Abottomtwo) at (-3.95,-1.15);
+  \coordinate (Abottomone) at (-2.85,-.85);
+  \coordinate (Stopthree) at (-4.60,2.70);
+  \coordinate (Stoptwo) at (-3.40,2.15);
+  \coordinate (Stopone) at (-2.50,1.65);
+  \coordinate (Sbottomthree) at (-4.60,-2.70);
+  \coordinate (Sbottomtwo) at (-3.40,-2.15);
+  \coordinate (Sbottomone) at (-2.50,-1.65);
+  \coordinate (Itop) at (-1.65,.55);
+  \coordinate (Ibottom) at (-1.65,-.55);
+  \coordinate (Otop) at (1.45,.70);
+  \coordinate (Obottom) at (1.45,-.70);
+  \coordinate (Ftoptop) at (3.00,1.28);
+  \coordinate (Ftopbottom) at (3.00,.30);
+  \coordinate (Fbottomtop) at (3.00,-.30);
+  \coordinate (Fbottombottom) at (3.00,-1.28);
+  \coordinate (Gtop) at (4.40,1.40);
+  \coordinate (Gbottom) at (4.40,-1.40);
+  \coordinate (Ltopone) at (4.25,2.15);
+  \coordinate (Ltoptwo) at (5.80,1.90);
+  \coordinate (Ltopthree) at (5.80,1.05);
+  \coordinate (Ltopfour) at (4.40,.80);
+  \coordinate (Ltopfive) at (4.40,.13);
+  \coordinate (Lbottomone) at (4.40,-.13);
+  \coordinate (Lbottomtwo) at (4.40,-.80);
+  \coordinate (Lbottomthree) at (5.80,-1.05);
+  \coordinate (Lbottomfour) at (5.80,-1.90);
+  \coordinate (Lbottomfive) at (4.25,-2.15);
+  \coordinate (Stopleafthreea) at (-4.10,3.45);
+  \coordinate (Stopleafthreeb) at (-3.70,2.95);
+  \coordinate (Stopleaftwoa) at (-2.90,2.85);
+  \coordinate (Stopleaftwob) at (-2.45,2.45);
+  \coordinate (Stopleafonea) at (-2.05,2.10);
+  \coordinate (Stopleafoneb) at (-1.55,1.85);
+  \coordinate (Sbottomleafthreea) at (-4.10,-3.45);
+  \coordinate (Sbottomleafthreeb) at (-3.70,-2.95);
+  \coordinate (Sbottomleaftwoa) at (-2.90,-2.85);
+  \coordinate (Sbottomleaftwob) at (-2.45,-2.45);
+  \coordinate (Sbottomleafonea) at (-2.05,-2.10);
+  \coordinate (Sbottomleafoneb) at (-1.55,-1.85);
+}
+
+\newcommand{\PSStartEvent}{%
+  \PSDefineEventCoordinates
+  \node[PS proton] (protonTop) at (Ptop) {$p^{H_1}$};
+  \node[PS proton] (protonBottom) at (Pbottom) {$p^{H_2}$};
+  \node[PS hard vertex] (hard) at (-.05,0) {hard\\scattering};
+  \draw[PS hard flow] (Itop) -- (hard.155);
+  \draw[PS hard flow] (Ibottom) -- (hard.205);
+  \draw[PS hard flow] (hard.25) -- (Otop);
+  \draw[PS hard flow] (hard.335) -- (Obottom);
+  \foreach \n in {Itop,Ibottom,Otop,Obottom}
+    \node[PS hard dot] at (\n) {};
+  \node[PS label,anchor=south] at (-1.73,.74) {$(a,h_1,x_1)$};
+  \node[PS label,anchor=north] at (-1.73,-.74) {$(b,h_2,x_2)$};
+  \node[PS label,anchor=south] at (1.50,.89) {$(c,h_3)$};
+  \node[PS label,anchor=north] at (1.50,-.89) {$(d,h_4)$};
+}
+
+\newcommand{\PSPlainIncoming}{%
+  \draw[PS isr] (protonTop) -- (Itop);
+  \draw[PS isr] (protonBottom) -- (Ibottom);
+}
+
+\newcommand{\PSDrawISR}{%
+  \draw[PS isr] (protonTop) -- (Atopthree);
+  \draw[PS isr] (Atopthree) -- (Atoptwo);
+  \draw[PS isr] (Atoptwo) -- (Atopone);
+  \draw[PS isr] (Atopone) -- (Itop);
+  \draw[PS isr] (protonBottom) -- (Abottomthree);
+  \draw[PS isr] (Abottomthree) -- (Abottomtwo);
+  \draw[PS isr] (Abottomtwo) -- (Abottomone);
+  \draw[PS isr] (Abottomone) -- (Ibottom);
+  \foreach \stem/\sister in {
+    Atopthree/Stopthree,Atoptwo/Stoptwo,Atopone/Stopone,
+    Abottomthree/Sbottomthree,Abottomtwo/Sbottomtwo,Abottomone/Sbottomone}{
+    \draw[PS isr] (\stem) -- (\sister);
+    \node[PS isr dot] at (\stem) {};
+    \node[PS isr dot] at (\sister) {};
+  }
+  \node[PS heading,text=PSisr] at (-4.15,0) {ISR};
+}
+
+\newcommand{\PSUnshoweredOutgoing}{%
+  \draw[PS hard flow] (Otop) -- (Ftoptop);
+  \draw[PS hard flow] (Obottom) -- (Fbottombottom);
+}
+
+\newcommand{\PSDrawHardFSR}{%
+  \foreach \start/\end in {
+    Otop/Ftoptop,Otop/Ftopbottom,Obottom/Fbottomtop,Obottom/Fbottombottom,
+    Ftoptop/Ltopone,Ftoptop/Gtop,Gtop/Ltoptwo,Gtop/Ltopthree,
+    Ftopbottom/Ltopfour,Ftopbottom/Ltopfive,
+    Fbottomtop/Lbottomone,Fbottomtop/Lbottomtwo,
+    Fbottombottom/Gbottom,Fbottombottom/Lbottomfive,
+    Gbottom/Lbottomthree,Gbottom/Lbottomfour}
+    \draw[PS fsr] (\start) -- (\end);
+  \foreach \n in {Ftoptop,Ftopbottom,Fbottomtop,Fbottombottom,
+    Gtop,Gbottom,Ltopone,Ltoptwo,Ltopthree,Ltopfour,Ltopfive,
+    Lbottomone,Lbottomtwo,Lbottomthree,Lbottomfour,Lbottomfive}
+    \node[PS fsr dot] at (\n) {};
+  \node[PS heading,text=PSfsr] at (4.20,2.65) {FSR};
+}
+
+\newcommand{\PSDrawSisterFSR}{%
+  \foreach \start/\end in {
+    Stopthree/Stopleafthreea,Stopthree/Stopleafthreeb,
+    Stoptwo/Stopleaftwoa,Stoptwo/Stopleaftwob,
+    Stopone/Stopleafonea,Stopone/Stopleafoneb,
+    Sbottomthree/Sbottomleafthreea,Sbottomthree/Sbottomleafthreeb,
+    Sbottomtwo/Sbottomleaftwoa,Sbottomtwo/Sbottomleaftwob,
+    Sbottomone/Sbottomleafonea,Sbottomone/Sbottomleafoneb}{
+    \draw[PS fsr] (\start) -- (\end);
+    \node[PS fsr dot] at (\end) {};
+  }
+  \node[PS heading,text=PSfsr] at (-3.05,3.77) {FSR from ISR emissions};
+}

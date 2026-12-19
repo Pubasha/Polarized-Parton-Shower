@@ -1,0 +1,327 @@
+{
+  "source_pdf_sha256": "080ab39c4674a912708d4a3de3f37a3aefc0d790096b4fa5a82311c82cf3fab4",
+  "original_nontext_instructions_sha256": "16b894b467caac86d68e6f380afd956cbb7ebdb9742f4f4792d3756fa26ad558",
+  "all_original_drawing_paths_preserved": true,
+  "text_blocks_replaced": 44,
+  "uniform_scale": 0.4960633734606337,
+  "bottom_translation_bp": 6.0,
+  "final_width_bp": 428.59875466998756,
+  "final_height_bp": 266.7309090909091,
+  "font_family": "Latin Modern",
+  "used_fonts": [
+    "LMMathItalic10-Regular",
+    "LMMathItalic7-Regular",
+    "LMMathItalic9-Regular",
+    "LMMathSymbols6-Regular",
+    "LMRoman10-Regular",
+    "LMRoman6-Regular",
+    "LMRoman9-Regular"
+  ],
+  "tick_size_pt": 9,
+  "axis_label_size_pt": 10,
+  "legend_size_pt": 8.5,
+  "text_bounds_check_passed": true,
+  "labels": [
+    {
+      "text": "$10^{-2}$",
+      "x_bp": 34.40199494949495,
+      "y_bp": 181.19470160509204,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$10^{-1}$",
+      "x_bp": 34.40199494949495,
+      "y_bp": 219.08451813338868,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$10^{0}$",
+      "x_bp": 34.40199494949495,
+      "y_bp": 256.9738385983119,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$10^{-4}$",
+      "x_bp": 34.40199494949495,
+      "y_bp": 42.35003581707486,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$10^{-3}$",
+      "x_bp": 34.40199494949495,
+      "y_bp": 59.832301224574515,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$10^{-2}$",
+      "x_bp": 34.40199494949495,
+      "y_bp": 77.31506269544762,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$10^{-1}$",
+      "x_bp": 34.40199494949495,
+      "y_bp": 94.79732810294728,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$10^{0}$",
+      "x_bp": 34.40199494949495,
+      "y_bp": 112.2800895738204,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$10^{1}$",
+      "x_bp": 34.40199494949495,
+      "y_bp": 129.76235498132004,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$0.0$",
+      "x_bp": 248.5178288363083,
+      "y_bp": 156.89950182648403,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$0.1$",
+      "x_bp": 248.5178288363083,
+      "y_bp": 180.89160688390757,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$0.2$",
+      "x_bp": 248.5178288363083,
+      "y_bp": 204.88321587795767,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$0.3$",
+      "x_bp": 248.5178288363083,
+      "y_bp": 228.8753209353812,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$0.4$",
+      "x_bp": 248.5178288363083,
+      "y_bp": 252.86692992943128,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$0.00$",
+      "x_bp": 248.5178288363083,
+      "y_bp": 37.54566204510862,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$0.02$",
+      "x_bp": 248.5178288363083,
+      "y_bp": 52.16167328075273,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$0.04$",
+      "x_bp": 248.5178288363083,
+      "y_bp": 66.77818057977031,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$0.06$",
+      "x_bp": 248.5178288363083,
+      "y_bp": 81.39419181541443,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$0.08$",
+      "x_bp": 248.5178288363083,
+      "y_bp": 96.01069911443199,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$0.10$",
+      "x_bp": 248.5178288363083,
+      "y_bp": 110.6267103500761,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$0.12$",
+      "x_bp": 248.5178288363083,
+      "y_bp": 125.24321764909367,
+      "size_pt": 9,
+      "anchor": "east"
+    },
+    {
+      "text": "$10^{-3}$",
+      "x_bp": 36.43089414694894,
+      "y_bp": 26.465781818181817,
+      "size_pt": 9,
+      "anchor": "north"
+    },
+    {
+      "text": "$10^{-2}$",
+      "x_bp": 94.89692334301924,
+      "y_bp": 26.465781818181817,
+      "size_pt": 9,
+      "anchor": "north"
+    },
+    {
+      "text": "$10^{-1}$",
+      "x_bp": 153.36295253908955,
+      "y_bp": 26.465781818181817,
+      "size_pt": 9,
+      "anchor": "north"
+    },
+    {
+      "text": "$x$",
+      "x_bp": 121.29741607859417,
+      "y_bp": 5.8,
+      "size_pt": 10,
+      "anchor": "center"
+    },
+    {
+      "text": "$10^{-3}$",
+      "x_bp": 250.29373571329737,
+      "y_bp": 26.465781818181817,
+      "size_pt": 9,
+      "anchor": "north"
+    },
+    {
+      "text": "$10^{-2}$",
+      "x_bp": 308.7597649093677,
+      "y_bp": 26.465781818181817,
+      "size_pt": 9,
+      "anchor": "north"
+    },
+    {
+      "text": "$10^{-1}$",
+      "x_bp": 367.2257941054379,
+      "y_bp": 26.465781818181817,
+      "size_pt": 9,
+      "anchor": "north"
+    },
+    {
+      "text": "$x$",
+      "x_bp": 335.1602576449426,
+      "y_bp": 5.8,
+      "size_pt": 10,
+      "anchor": "center"
+    },
+    {
+      "text": "$x\\,f_u(x,Q)$",
+      "x_bp": 8.0,
+      "y_bp": 207.0443159644389,
+      "size_pt": 10,
+      "anchor": "center"
+    },
+    {
+      "text": "$x\\,f_g(x,Q)$",
+      "x_bp": 8.0,
+      "y_bp": 83.93775676283383,
+      "size_pt": 10,
+      "anchor": "center"
+    },
+    {
+      "text": "$x\\,\\Delta f_u(x,Q)$",
+      "x_bp": 221.5,
+      "y_bp": 207.0443159644389,
+      "size_pt": 10,
+      "anchor": "center"
+    },
+    {
+      "text": "$x\\,\\Delta f_g(x,Q)$",
+      "x_bp": 221.5,
+      "y_bp": 83.93775676283383,
+      "size_pt": 10,
+      "anchor": "center"
+    },
+    {
+      "text": "$u$",
+      "x_bp": 44.91853846686038,
+      "y_bp": 216.6533115400581,
+      "size_pt": 10,
+      "anchor": "west"
+    },
+    {
+      "text": "$g$",
+      "x_bp": 44.91853846686038,
+      "y_bp": 93.54526414833263,
+      "size_pt": 10,
+      "anchor": "west"
+    },
+    {
+      "text": "$\\Delta u$",
+      "x_bp": 258.7813800332088,
+      "y_bp": 248.92719461740694,
+      "size_pt": 10,
+      "anchor": "west"
+    },
+    {
+      "text": "$\\Delta g$",
+      "x_bp": 258.7813800332088,
+      "y_bp": 125.81914722568146,
+      "size_pt": 10,
+      "anchor": "west"
+    },
+    {
+      "text": "$Q=1.0\\,\\mathrm{GeV}$",
+      "x_bp": 62.12697689220977,
+      "y_bp": 172.46398623218485,
+      "size_pt": 8.5,
+      "anchor": "west"
+    },
+    {
+      "text": "$Q=3\\,\\mathrm{GeV}$",
+      "x_bp": 62.12697689220977,
+      "y_bp": 162.6419314376643,
+      "size_pt": 8.5,
+      "anchor": "west"
+    },
+    {
+      "text": "$Q=10\\,\\mathrm{GeV}$",
+      "x_bp": 135.51955299571054,
+      "y_bp": 172.46398623218485,
+      "size_pt": 8.5,
+      "anchor": "west"
+    },
+    {
+      "text": "$Q=30\\,\\mathrm{GeV}$",
+      "x_bp": 135.51955299571054,
+      "y_bp": 162.6419314376643,
+      "size_pt": 8.5,
+      "anchor": "west"
+    },
+    {
+      "text": "DGLAP reference",
+      "x_bp": 62.12697689220977,
+      "y_bp": 49.36089947419399,
+      "size_pt": 8.5,
+      "anchor": "west"
+    },
+    {
+      "text": "Backward ISR histories",
+      "x_bp": 62.12697689220977,
+      "y_bp": 39.538844679673446,
+      "size_pt": 8.5,
+      "anchor": "west"
+    }
+  ]
+}
