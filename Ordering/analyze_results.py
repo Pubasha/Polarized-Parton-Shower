@@ -149,6 +149,40 @@ def plot_combined_spectra(output, saved):
     save_figure(fig, output, 'jet_spectra')
 
 
+def plot_dijet_spectra(output, edges, central, error):
+    """Absolute unpolarized/polarized dijet spectra and their paired ratio."""
+    fig, axes = plt.subplots(1, 3, figsize=(8.4, 3.6))
+    labels = ("Angular", r"$k_\perp$ ordering", "Virtuality insp.")
+    ylabels = (r"$d\sigma/dq_T$ [nb/GeV]",
+               r"$d\Delta\sigma/dq_T$ [nb/GeV]", r"$A_{LL}$")
+    for panel, axis in enumerate(axes):
+        for variant, (label, color) in enumerate(zip(labels, COLORS)):
+            stepped_band(axis, edges, central[panel, variant],
+                         error[panel, variant], color)
+            axis.stairs(central[panel, variant], edges, baseline=None,
+                        color=color, linewidth=1.3, label=label)
+        axis.set(xlim=(0, 8), xlabel=r"$q_T$ [GeV]", ylabel=ylabels[panel])
+        axis.set_xticks([0, 2, 4, 6, 8])
+        axis.tick_params(direction="in", top=True, right=True)
+        axis.grid(axis="y", alpha=.15, linewidth=.5)
+    # Match the manuscript comparison, including its linear axes.
+    axes[0].set_ylim(0, 280)
+    axes[1].set_ylim(0, 2.2)
+    axes[1].set_yticks([0, .5, 1, 1.5, 2])
+    axes[2].set_ylim(0, .0165)
+    axes[2].set_yticks([0, .005, .010, .015])
+    axes[0].legend(frameon=False, loc="upper right", fontsize=9)
+    fig.subplots_adjust(left=.075, right=.985, bottom=.18, top=.98, wspace=.57)
+    save_figure(fig, output, "dijet_qt_three_panel")
+
+
+def dijet_spectra(values):
+    """Input: normalized block mean [unpolarized/polarized, variant, bin]."""
+    return np.stack((values[0] * GEV2_TO_NB / np.diff(QT_EDGES),
+                     values[1] * GEV2_TO_NB / np.diff(QT_EDGES),
+                     values[1] / values[0]))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
@@ -173,7 +207,7 @@ def main():
     records = []
     fields = (
         "ps_u", "ps_d", "dense_lo_u", "dense_lo_d",
-        "qt_u", "dijet_u", "normalization",
+        "qt_u", "qt_d", "dijet_u", "normalization",
     )
     for block in range(configuration["blocks"]):
         with np.load(args.directory / f"block_{block:05d}.npz") as data:
@@ -187,6 +221,12 @@ def main():
     dijet = np.asarray([
         np.concatenate((record["qt_u"], record["dijet_u"][:, None]), axis=1)
         * record["normalization"]
+        for record in records
+    ])
+    # normalization already includes the per-block event-count denominator.
+    # Keep u and d in the same block for a correlated A_LL uncertainty.
+    dijet_absolute = np.asarray([
+        np.stack((record["qt_u"], record["qt_d"])) * record["normalization"]
         for record in records
     ])
     jobs = (
@@ -228,6 +268,16 @@ def main():
         )
 
     plot_combined_spectra(args.output, saved)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        dijet_central, dijet_error = jackknife(dijet_absolute, dijet_spectra)
+    for panel, name in enumerate(("dijet_qt_unpolarized", "dijet_qt_polarized",
+                                  "dijet_qt_ALL")):
+        saved[name] = dijet_central[panel]
+        saved[name + "_se"] = dijet_error[panel]
+    saved["qt_edges"] = QT_EDGES
+    plot_dijet_spectra(args.output, QT_EDGES, dijet_central, dijet_error)
+    np.savez_compressed(args.output / "dijet_qt_three_panel.npz",
+                        edges=QT_EDGES, central=dijet_central, se=dijet_error)
     np.savez_compressed(args.output / "spectra.npz", **saved)
     report = {
         "blocks": configuration["blocks"],
@@ -236,6 +286,7 @@ def main():
         "uncertainty": "paired delete-one-complete-block jackknife",
         "Born_curve": "mean dense LO estimator stored in every production block",
         "configuration_hash": configuration["config_hash"],
+        "dijet_three_panel": "absolute u and d spectra in nb/GeV; A_LL=d/u; paired block jackknife bands",
     }
     (args.output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     print("Saved restyled plots, spectra, Born curves, and report.")

@@ -9,8 +9,6 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parent / "results/radii"
 HERE = Path(__file__).resolve().parent
-CACHE = HERE / "data/radii/fsr_plot_inputs.npz"
-MANIFEST = HERE / "data/radii/fsr_plot_manifest.json"
 os.environ.setdefault("MPLCONFIGDIR", str(HERE / "fsr_matplotlib"))
 import matplotlib
 matplotlib.use("Agg")
@@ -19,6 +17,7 @@ from matplotlib import ticker
 import numpy as np
 
 import subprocess
+import shutil
 WIDTH = 430.206 / 72.27
 
 RADII = (.8,.6,.2)
@@ -89,7 +88,22 @@ def make_figure(data, output):
     destination=output/'figures/fsr_weighted_polarized'
     destination.parent.mkdir(parents=True,exist_ok=True)
     fig.savefig(destination.with_suffix('.pdf'))
-    subprocess.run(['pdftoppm','-singlefile','-png','-r','150',str(destination.with_suffix('.pdf')),str(destination)],check=True)
+    converter = shutil.which('pdftoppm')
+    if converter is None:
+        converter = next((str(p) for p in (Path('/opt/homebrew/bin/pdftoppm'),
+                         Path('/usr/local/bin/pdftoppm')) if p.is_file() and os.access(p, os.X_OK)), None)
+    if converter:
+        subprocess.run([converter,'-singlefile','-png','-r','150',
+                        str(destination.with_suffix('.pdf')),str(destination)],check=True)
+    else:
+        try:
+            import pymupdf
+        except ImportError:
+            print('PDF saved successfully. PNG preview skipped: install with '
+                  '`python3 -m pip install pymupdf` and rerun this plotting command.')
+        else:
+            with pymupdf.open(str(destination.with_suffix('.pdf'))) as document:
+                document[0].get_pixmap(dpi=150).save(str(destination.with_suffix('.png')))
     plt.close(fig)
     print(destination.with_suffix('.pdf'))
 
@@ -97,20 +111,39 @@ def make_figure(data, output):
 def main():
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=PAPER)
+    parser.add_argument("--output", type=Path, default=HERE / "results/radii")
+    parser.add_argument("--data", type=Path, default=HERE / "data/radii")
     args = parser.parse_args()
-    if not CACHE.exists():
-        raise FileNotFoundError(f"Bundled figure input is missing: {CACHE}")
-    manifest=json.loads(MANIFEST.read_text())
-    if hashlib.sha256(CACHE.read_bytes()).hexdigest() != manifest["cache_sha256"]:
-        raise ValueError("Saved figure inputs do not match their recorded checksum")
+    from plot_one_gev import analytic_curves
+    manifest=json.loads((args.data/'manifest.json').read_text())
+    if manifest['clock']!='polarized_target_S':
+        raise ValueError('Expected target-clock data')
+    expected={(r['initial'],r['radius']):r['weighted_events'] for r in manifest['records']}
+    if set(expected)!={(i,r) for i in ('u','g') for r in RADII}:
+        raise ValueError('All six samples must be complete before plotting')
+    data={}
+    q=float(manifest['Q'])
+    for radius in RADII:
+        qr=q*radius
+        curves=analytic_curves(q,qr,args.data/'analytic'/f'mellin_Q{q:.6f}_QR{qr:.6f}.npz')
+        for initial,parent in (('u',1),('g',0)):
+            path=args.data/'jet'/f'jet:modevariableflavourfrozenheavy:Q{q:.6f}:QR{qr:.6f}:pp{parent}.npy'
+            spectrum=np.load(path,allow_pickle=True).item()
+            if spectrum.get('clock')!='polarized_target_S' or spectrum['nevents']!=expected[initial,radius]:
+                raise ValueError(f'Incomplete or wrong-clock spectrum: {path}')
+            for component,field in (('sigma','JSigma'),('gluon','Jg')):
+                key=f'{initial}_{component}_R{radius:.1f}'
+                data[key+'_edges']=spectrum['edges']
+                data[key+'_weighted']=spectrum[field]
+                data[key+'_weighted_se']=spectrum[field+'_error']
+                data[key+'_analytic_x']=curves['z']
+                data[key+'_analytic_y']=curves[f'{initial}_{component}']
     plt.switch_backend('pgf')
     plt.rcParams.update({'text.usetex':True,'font.family':'serif','font.size':10,
         'xtick.labelsize':9,'ytick.labelsize':9,'legend.frameon':False,
         'axes.linewidth':.7,'pgf.texsystem':'pdflatex','pgf.rcfonts':False,
         'pgf.preamble':r'\usepackage{amsmath}'})
-    with np.load(CACHE) as data:
-        make_figure(data,args.output)
+    make_figure(data,args.output)
     print("Wrote fragmentation-function figures from saved numerical inputs.")
 
 

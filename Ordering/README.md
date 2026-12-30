@@ -4,7 +4,7 @@ This folder contains the generation, analysis and plotting codes for
 paired comparisons of angular, transverse-momentum and virtuality-inspired
 ordering. `results/` contains high statistics plots: polarized and
 unpolarized inclusive-jet spectra, the double-spin asymmetry, and normalized
-dijet transverse imbalance.
+dijet transverse imbalance, plus absolute dijet spectra and their asymmetry.
 
 The alternative prescriptions combine FSR candidate ordering with an additional
 ISR constraint, while ISR retains angular backward evolution. `matter` in the saved
@@ -29,7 +29,9 @@ python3 -m pip install -r requirements.txt
 python3 analyze_results.py data/generated/production --output results/reproduced 
 ```
 
-This verifies the production blocks and generates four plots: the polarized and unpolarized jet spectra, the double-spin asymmetry, and the normalized dijet transverse imbalance.
+This verifies the production blocks and generates the inclusive-jet plots, normalized dijet transverse imbalance, and `dijet_qt_three_panel.pdf/png`: absolute unpolarized and polarized dijet spectra and their double-spin asymmetry. Bands show one-standard-error paired whole-block jackknife uncertainties, retaining numerator-denominator correlations. The absolute spectra include the saved block normalization and conversion to nb/GeV; they are not unit-normalized.
+
+Add `--tex` for the manuscript fonts (requires `pdflatex` and `pdftoppm`). Choose a new output directory for each analysis run. The output `spectra.npz` includes `dijet_qt_unpolarized`, `dijet_qt_polarized`, `dijet_qt_ALL`, their `_se` arrays, and `qt_edges`.
 
 ## Generate a small test sample
 
@@ -85,3 +87,6 @@ To use this table, add `--pdf-cache data/input/pdf_cache_rebuilt.npz` to each `r
 | `results/numerator.pdf` | Polarized inclusive-jet spectrum. |
 | `results/denominator.pdf` | Unpolarized inclusive-jet spectrum. |
 | `results/dijet_qt.pdf` | Normalized dijet transverse imbalance. |
+
+| `results/dijet_qt_three_panel.pdf` | Absolute unpolarized/polarized dijet spectra and asymmetry, with correlated statistical bands. |
+| `results/dijet_qt_three_panel.npz` | Numerical values and standard errors for the three-panel figure. |

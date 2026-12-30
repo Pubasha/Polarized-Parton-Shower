@@ -8,12 +8,14 @@
   "xcut": 5e-05,
   "pair_floor": 0.0,
   "physical_mixture": 0.9,
+  "clock": "physical",
+  "event_likelihood": "vertex A/V * P/G; event survival weight is unity",
   "source_sha256": {
-    "WeightedFSR/variable_flavour/multiplicity/codes/run_variable_multiplicity.py": "7cc7bffb32c8f5bb40673f0493d3325e4e507df4e8cdb63be8c33e80d0e31da9",
-    "WeightedFSR/variable_flavour/mc/multiplicity.py": "5fe3ca231303f91f60b09b6072ebc99d0cd83a5ddf451e9bd03617557bf2ac8a",
-    "WeightedFSR/variable_flavour/mc/params.py": "0c9032037553076ef95fece6797f6d145efb9b10df2ea765e9f4abfdc43f0d7f",
-    "WeightedFSR/variable_flavour/mc/Gluonic_alphaS_MC.py": "59b698d4276c1673ebb036d3e7b1af21fe88a381c336c4494f3cefb688d70c9d",
-    "HelicityResolvedFSR/variable_flavour/codes/fixed_helicity_shower.py": "edf102cd61f1996089da8713eff5401c8dedb30bdb5642cbae2147626411acf3"
+    "multiplicity/run_variable_multiplicity.py": "1b65a777b232c352ffbf16ecbcb7f4446941bbc45929f097ee9c281fb0b3a753",
+    "multiplicity/weighted/multiplicity.py": "92589afa12c6b1d0718439e749cb6a2a05996bde2c352b889ae2e14f37b7ba58",
+    "multiplicity/weighted/params.py": "0c9032037553076ef95fece6797f6d145efb9b10df2ea765e9f4abfdc43f0d7f",
+    "multiplicity/weighted/Gluonic_alphaS_MC.py": "59b698d4276c1673ebb036d3e7b1af21fe88a381c336c4494f3cefb688d70c9d",
+    "codes/fixed_helicity_shower.py": "edf102cd61f1996089da8713eff5401c8dedb30bdb5642cbae2147626411acf3"
   },
   "segments": [
     {
@@ -42,5 +44,5 @@
     }
   ],
   "terminal_rule": "Freeze heavy flavours below threshold; stop all leaves at energy fraction <= zmin",
-  "weighted_proposal": "Continuous positive polarized-kernel proposal; full branching and survival likelihood"
+  "weighted_proposal": "Mixed positive proposal with physical V clock; branching-only multiplicity likelihood"
 }

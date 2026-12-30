@@ -34,4 +34,3 @@ Generate a small independent test (not production precision):
 python3 mc/main_jet_func.py --events 100 --batch-size 50 --output data/test
 python3 plot_one_gev.py --data data/test --output results/test
 ```
-

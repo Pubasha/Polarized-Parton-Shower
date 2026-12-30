@@ -1,0 +1,45 @@
+{
+  "clock": "polarized_target_S",
+  "Q": 91.2,
+  "seed": 2026123002,
+  "batch_size": 100000,
+  "source_sha256": {
+    "shower.py": "4ca1d1182c2ab11c22c9639b16cd392dd0b753c9731f193b8d4590ad0136de3f",
+    "params.py": "0c9032037553076ef95fece6797f6d145efb9b10df2ea765e9f4abfdc43f0d7f",
+    "Gluonic_alphaS_MC.py": "59b698d4276c1673ebb036d3e7b1af21fe88a381c336c4494f3cefb688d70c9d",
+    "main_jet_func.py": "7f4ad906d5b19dd4947fd567779b944156ed90f95ec9ef001086e282aed7f1bf",
+    "run_radii.py": "9477874448f098d1ec65f60d9a770f04255f49554b91af151f34b36997e0df62"
+  },
+  "records": [
+    {
+      "initial": "u",
+      "radius": 0.8,
+      "weighted_events": 5000000
+    },
+    {
+      "initial": "g",
+      "radius": 0.8,
+      "weighted_events": 1000000
+    },
+    {
+      "initial": "u",
+      "radius": 0.6,
+      "weighted_events": 5000000
+    },
+    {
+      "initial": "g",
+      "radius": 0.6,
+      "weighted_events": 1000000
+    },
+    {
+      "initial": "u",
+      "radius": 0.2,
+      "weighted_events": 10000000
+    },
+    {
+      "initial": "g",
+      "radius": 0.2,
+      "weighted_events": 1000000
+    }
+  ]
+}

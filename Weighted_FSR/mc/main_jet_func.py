@@ -46,6 +46,7 @@ class build_mc:
             parent=parent,
             nevents=nevents,
             seed=seed,
+            clock=np.asarray("polarized_target_S"),
             segment_description=np.asarray(
                 shower.describe_evolution(), dtype=object
             ),
@@ -72,8 +73,12 @@ class build_jetfunc:
         batch_events = []
         total_events = 0
         edges = None
+        clocks = set()
         for filename in files:
             data = np.load(filename, allow_pickle=True)
+            clocks.add(str(data["clock"]) if "clock" in data else "legacy_proposal_A")
+            if len(clocks) > 1:
+                raise ValueError("Do not combine target-clock and legacy proposal-clock batches")
             if edges is None:
                 edges = data["edges"]
             elif not np.array_equal(edges, data["edges"]):
@@ -112,6 +117,7 @@ class build_jetfunc:
             "R": qr / q,
             "parent": parent,
             "nevents": total_events,
+            "clock": next(iter(clocks)),
         }
         path_jet.mkdir(parents=True, exist_ok=True)
         output = path_jet / (

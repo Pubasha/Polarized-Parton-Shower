@@ -84,18 +84,23 @@ def load(directory, validation_sample=False):
                 np.testing.assert_allclose(a,b,rtol=2e-12,atol=1e-16)
             if np.any(d['event_u'] <= 0) or np.any(np.abs(d['score']) > 1+1e-12):
                 raise ValueError('Invalid physical event weights')
+            qt_d = []
             for iv in range(2):
                 live = np.isfinite(d['qt'][iv])
                 hist = np.histogram(d['qt'][iv,live],QT_EDGES,weights=d['event_u'][live])[0]
                 np.testing.assert_allclose(hist,d['qt_u'][iv],rtol=2e-12,atol=1e-16)
+                qt_d.append(np.histogram(d['qt'][iv,live], QT_EDGES,
+                    weights=(d['event_u']*d['score'])[live])[0])
                 qhist[iv] += np.histogram(d['qt'][iv,live],QT_EDGES)[0]
             np.testing.assert_allclose(d['qt_u'].sum(axis=1)+d['qt_overflow'],d['dijet_u'],rtol=2e-12,atol=1e-16)
-            rows.append(np.r_[d['ps_u'].ravel(),d['ps_d'].ravel(),d['lo_u'],d['lo_d'],d['qt_u'].ravel(),d['dijet_u']])
+            rows.append(np.r_[d['ps_u'].ravel(),d['ps_d'].ravel(),d['lo_u'],d['lo_d'],d['qt_u'].ravel(),d['dijet_u'],np.asarray(qt_d).ravel()])
             controls.append(np.r_[(d['ps_u']-d['raw_u'])[0],(d['ps_d']-d['raw_d'])[0]])
             errors.append(np.max(d['conservation'][:,:4],axis=0))
             seconds.append(meta['wall_seconds'])
             max_event_weight=max(max_event_weight,float(d['event_u'].max()))
             total_event_weight+=float(d['event_u'].sum())
+        if (ib+1) % 10000 == 0:
+            print(f'Verified {ib+1}/{nb} blocks', flush=True)
     if len(set(seeds)) != nb:
         raise ValueError('Duplicate block seeds')
     errors = np.max(errors,axis=0)
@@ -117,9 +122,16 @@ def load(directory, validation_sample=False):
 
 
 def metrics(m):
-    """Values and analytic Jacobian from 52 integrated primitive means."""
+    """Paired metrics; 72 primitives include the signed dijet histogram.
+
+    The first 52 entries retain the historical layout. Accept old arrays
+    for comparisons, but only new 72-entry summaries support all panels.
+    """
     m=np.asarray(m)
-    eye=np.eye(52)
+    dimension=len(m)
+    if dimension not in (52,72):
+        raise ValueError('Expected 52 or 72 primitive estimates')
+    eye=np.eye(dimension)
     values={}
     jac={}
     for name, indices in (('denominator',[list(range(5)),list(range(5,10))]),
@@ -138,7 +150,7 @@ def metrics(m):
         jac[name+'_difference']=J[1]-J[0]
     hist=m[30:50].reshape(2,10)
     total=m[50:52]
-    jhist=eye[30:50].reshape(2,10,52)
+    jhist=eye[30:50].reshape(2,10,dimension)
     jtotal=eye[50:52]
     values['qt_shape']=hist/total[:,None]
     jac['qt_shape']=jhist/total[:,None,None]-jtotal[:,None,:]*(hist/total[:,None]**2)[...,None]
@@ -150,6 +162,17 @@ def metrics(m):
     jac['qt_shape_ratio'][~live]=np.nan
     values['dijet_rate']=total
     jac['dijet_rate']=jtotal
+    if dimension == 72:
+        signed=m[52:72].reshape(2,10)
+        jsigned=eye[52:72].reshape(2,10,dimension)
+        factor=GEV2_TO_NB/np.diff(QT_EDGES)
+        values['qt_unpolarized']=hist*factor
+        jac['qt_unpolarized']=jhist*factor[None,:,None]
+        values['qt_polarized']=signed*factor
+        jac['qt_polarized']=jsigned*factor[None,:,None]
+        safe_hist=np.where(hist>0,hist,np.nan)
+        values['qt_ALL']=signed/safe_hist
+        jac['qt_ALL']=jsigned/safe_hist[...,None]-jhist*(signed/safe_hist**2)[...,None]
     return values,jac
 
 
@@ -378,6 +401,42 @@ def plots(summary, output):
         axis.grid(alpha=.2)
     save_figure(fig, 'recoil_dijet_qt')
     plt.close(fig)
+
+    if 'qt_ALL' not in summary:
+        raise ValueError('Saved summary predates signed dijet spectra. Run full analysis without --summary-only.')
+    fig, axes=plt.subplots(1,3,figsize=(8.4,3.6))
+    dijet_colors=['#126E82','#B03A5B']
+    dijet_labels=['Reference map','Exact recoil']
+    names=('qt_unpolarized','qt_polarized','qt_ALL')
+    ylabels=(r'$d\sigma/dq_T$ [nb/GeV]',
+             r'$d\Delta\sigma/dq_T$ [nb/GeV]',r'$A_{LL}$')
+    for ax,name,label in zip(axes,names,ylabels):
+        for iv in range(2):
+            v=np.asarray(summary[name]['value'],float)[iv,:6]
+            se=np.asarray(summary[name]['se'],float)[iv,:6]
+            ax.fill_between(edges,np.r_[v-se,(v-se)[-1]],
+                            np.r_[v+se,(v+se)[-1]],step='post',
+                            color=dijet_colors[iv],alpha=.18,linewidth=0)
+            ax.stairs(v,edges,color=dijet_colors[iv],lw=1.3,
+                      label=dijet_labels[iv],baseline=None)
+        ax.set(xlim=(0,8),xlabel=r'$q_T$ [GeV]',ylabel=label)
+        ax.set_xticks([0,2,4,6,8])
+        ax.grid(False)
+        ax.grid(axis='y',alpha=.15,linewidth=.5)
+    axes[0].set_ylim(0,280)
+    axes[1].set_ylim(0,2.2)
+    axes[1].set_yticks([0,.5,1,1.5,2])
+    axes[2].set_ylim(0,.0165)
+    axes[2].set_yticks([0,.005,.010,.015])
+    axes[0].legend(frameon=False,loc='upper right',fontsize=9)
+    if validation_label:
+        axes[0].set_title(validation_label,fontsize=8)
+    fig.subplots_adjust(left=.075,right=.985,bottom=.18,top=.98,wspace=.57)
+    save_figure(fig,'recoil_dijet_qt_three_panel')
+    plt.close(fig)
+    np.savez_compressed(output/'recoil_dijet_qt_three_panel.npz',edges=QT_EDGES,
+        central=np.asarray([summary[name]['value'] for name in names],float),
+        se=np.asarray([summary[name]['se'] for name in names],float))
 
 
 def main():

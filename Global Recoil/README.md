@@ -2,7 +2,7 @@
 
 This standalone folder compares the reference shower momentum reconstruction with exact global recoil using the same angular-ordered branchings. It contains event generation, jet clustering, analysis and plotting codes.
 
-`data/` contains the PDF inputs and generated production summaries. `results/` contains the polarized and unpolarized jet spectra, their combined figure, the double-spin asymmetry and the dijet transverse-momentum imbalance.
+`data/` contains the PDF inputs and generated production summaries. `results/` contains the polarized and unpolarized jet spectra, their combined figure, the double-spin asymmetry and the dijet transverse-momentum imbalance. The three-panel `recoil_dijet_qt_three_panel.pdf/png` shows the absolute unpolarized spectrum, polarized spectrum, and their asymmetry versus dijet imbalance.
 
 Run the commands below from this folder.
 

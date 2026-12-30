@@ -89,16 +89,16 @@ def _run_histogram_batch(
                     break
 
                 pair_rate = nf * pair_rate_per_flavour
-                g_rate = gg_rate + pair_rate
-                rate = g_rate if flavour == 0 else q_rate
-                correction = pair_rate + 0.5 * (
+                g_proposal_rate = gg_rate + pair_rate
+                beta0 = (
                     11.0 / 3.0 * par.CA - 2.0 / 3.0 * nf
                 )
+                # Sample the polarized loss directly: S_g, not A_g.
+                target_rate = gg_rate - 0.5 * beta0 if flavour == 0 else q_rate
+                if target_rate <= 0.0 or not np.isfinite(target_rate):
+                    raise ValueError('Polarized target clock must be positive and finite')
                 remaining = segment_ends[isegment] - time
-                dt = -np.log(np.random.random()) / rate
-
-                if flavour == 0:
-                    weight *= np.exp(correction * min(dt, remaining))
+                dt = -np.log(np.random.random()) / target_rate
 
                 if dt >= remaining:
                     if isegment + 1 == segment_ends.size:
@@ -110,7 +110,10 @@ def _run_histogram_batch(
 
                 split_time = time + dt
                 if flavour == 0:
-                    if np.random.random() < gg_rate / g_rate:
+                    # Channel/z sampling still uses G/A. Both daughters
+                    # receive A_g/S_g; there is no interval weight.
+                    weight *= g_proposal_rate / target_rate
+                    if np.random.random() < gg_rate / g_proposal_rate:
                         z = invert_gg[np.random.randint(invert_gg.size)]
                         p1 = 2.0 * par.CA * (
                             1.0 / (1.0 - z) - 2.0 * z + 1.0

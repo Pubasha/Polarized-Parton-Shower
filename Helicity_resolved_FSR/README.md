@@ -34,7 +34,7 @@ python3 multiplicity/analyze_variable_multiplicity.py multiplicity/data --output
 
 Plotting requires pdfLaTeX with Latin Modern, PGF and amsmath, plus `pdftoppm`. Choose a new output directory for multiplicity analysis. The included 1 GeV figures use a mixed horizontal axis: logarithmic below z = 0.1 and linear above it.
 
-The 1 GeV samples contain ten million events per species and method. Labels Initial u and g denote positive-helicity initiators. Multiplicity uses one million events per species and method, a fraction cut of 5e-5 and a linear vertical axis. The weighted multiplicity includes full event likelihood weights.
+The 1 GeV samples contain ten million events per species and method. Labels Initial u and g denote positive-helicity initiators. Multiplicity uses one million events per species and method, a fraction cut of 5e-5 and a linear vertical axis. The multiplicity comparison uses the physical helicity-summed target clock V_a and the mixed proposal with eta = 0.9, as in the draft. Event weights are products of branching factors (A_a^(N)/V_a) P_aℓ/G_aℓ^(N); the event survival correction is unity. 
 
 ## Generate small tests
 

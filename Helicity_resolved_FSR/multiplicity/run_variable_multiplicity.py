@@ -67,7 +67,7 @@ def main():
     p.add_argument('--zmin', type=float, default=5e-05)
     p.add_argument('--xcut', type=float, default=5e-05)
     p.add_argument('--pair-floor', type=float, default=0.0, help='Optional nonnegative constant in the pair proposal; zero retains the original proposal')
-    p.add_argument('--physical-mixture', type=float, default=0.0, help='Fraction of physical differential rates mixed into the positive proposal, 0 to 1; likelihood remains compensated')
+    p.add_argument('--physical-mixture', type=float, default=0.9, help='Physical-kernel mixture coefficient, 0 to 1; multiplicity clock is V_a')
     args = p.parse_args()
     if args.events < 2 or args.batch_size < 1 or args.workers < 1 or (args.seed < 0):
         p.error('Invalid counts or seed')
@@ -78,7 +78,7 @@ def main():
     if not np.allclose(weighted.ends, fixed.segment_ends, rtol=1e-13, atol=0):
         raise ValueError('Weighted and helicity-resolved evolution intervals differ')
     cfg = {k: v for k, v in vars(args).items() if k not in ('output', 'workers')}
-    cfg.update(source_sha256=source_hashes(), segments=fixed.describe_evolution(), terminal_rule='Freeze heavy flavours below threshold; stop all leaves at energy fraction <= zmin', weighted_proposal='Continuous positive polarized-kernel proposal; full branching and survival likelihood')
+    cfg.update(clock='physical', event_likelihood='vertex A/V * P/G; event survival weight is unity', source_sha256=source_hashes(), segments=fixed.describe_evolution(), terminal_rule='Freeze heavy flavours below threshold; stop all leaves at energy fraction <= zmin', weighted_proposal='Mixed positive proposal with physical V clock; branching-only multiplicity likelihood')
     identity = hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / 'batches').mkdir(exist_ok=True)

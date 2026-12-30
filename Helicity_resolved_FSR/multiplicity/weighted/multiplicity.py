@@ -33,6 +33,15 @@ def kernels(channel, z, nf, pair_floor=0., physical_mixture=0.):
     raise ValueError(channel)
 
 
+def polarized_rates(zmin, nf):
+    """Polarized clocks S_q and S_g, independent of the proposal mixture."""
+    sq = rates(zmin, nf)[0]
+    sg = 2*par.CA*np.log((1-zmin)/zmin) - .5*par.beta0(nf)
+    if not np.isfinite(sg) or sg <= 0 or sq <= 0:
+        raise ValueError('Polarized clocks must be finite and positive')
+    return sq, sg
+
+
 @dataclass
 class Event:
     energies: np.ndarray
@@ -48,7 +57,7 @@ class Event:
 
 
 class WeightedMultiplicityShower:
-    def __init__(self, q=91.2, q0=1., zmin=5e-5, seed=None, pair_floor=0., physical_mixture=0.):
+    def __init__(self, q=91.2, q0=1., zmin=5e-5, seed=None, pair_floor=0., physical_mixture=0.9):
         if not 0 < zmin < .5 or not np.isfinite(pair_floor) or pair_floor < 0:
             raise ValueError('Require 0 < zmin < 1/2 and finite pair_floor >= 0')
         if not np.isfinite(physical_mixture) or not 0 <= physical_mixture <= 1:
@@ -58,6 +67,7 @@ class WeightedMultiplicityShower:
         self.segments = evolution_segments(q,q0)
         self.ends = np.cumsum([s.shower_time for s in self.segments])
         self.rates = [rates(zmin,s.nf,pair_floor,physical_mixture) for s in self.segments]
+        self.clocks = [polarized_rates(zmin, s.nf) for s in self.segments]
         self.rng = np.random.default_rng(seed)
 
     def sample_z(self, channel):
@@ -108,14 +118,16 @@ class WeightedMultiplicityShower:
                 q,g,p,rg,rp=self.rates[index]
                 proposal = g+p if flavour==0 else q
                 physical = rg+rp if flavour==0 else q
+                sq, sg = self.clocks[index]
+                polarized = sg if flavour == 0 else sq
+                clock = physical
                 remaining=max(0.,self.ends[index]-time)
-                dt=self.rng.exponential(1/proposal)
+                dt=self.rng.exponential(1/clock)
                 elapsed=min(dt,remaining)
-                log_survival+=(proposal-physical)*elapsed
-                if flavour==0:
-                    base_gg=2*par.CA*np.log((1-self.zmin)/self.zmin)
-                    polarized_virtual=base_gg-.5*par.beta0(nf)
-                    weight*=np.exp((proposal-polarized_virtual)*elapsed)
+                # Multiplicity target and sampled clocks are both V_a.
+                # Thus the complete-event survival likelihood is exactly one.
+                # Polarized partonic weights still target S_a separately.
+                weight *= np.exp((clock-polarized)*elapsed)
                 if dt>=remaining:
                     if index+1==len(self.segments):
                         leaves.append((flavour,energy,weight)); break
@@ -124,7 +136,10 @@ class WeightedMultiplicityShower:
                 channel='qg' if flavour else ('gg' if self.rng.random()<g/(g+p) else 'pair')
                 z=self.sample_mixed_z(channel,nf)
                 proposal_density,physical_density=kernels(channel,z,nf,self.pair_floor,self.physical_mixture)
-                log_branch+=np.log(physical_density/proposal_density)
+                normalization = proposal/clock
+                log_branch+=np.log(normalization*physical_density/proposal_density)
+                # Each polarized daughter needs A/V times its kernel/G.
+                weight *= normalization
                 branchings+=1
                 if channel=='qg':
                     f1,f2=flavour,0;w1,w2=1.,par.CF*(1+z)/proposal_density
